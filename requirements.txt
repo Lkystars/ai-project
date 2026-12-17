@@ -1,0 +1,15 @@
+# 核心（知识图谱索引与工具）
+networkx>=3.0
+
+# 实验分析 / 作图
+pandas>=2.0
+matplotlib>=3.8
+
+# 系统（P4：FastAPI 后端 + Streamlit 前端 + 图可视化）
+fastapi>=0.110
+uvicorn[standard]>=0.29
+streamlit>=1.35
+pyvis>=0.3.2
+
+# 论文生成（scripts/make_docx.py，可选）
+python-docx>=1.0

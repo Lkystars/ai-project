@@ -1,0 +1,57 @@
+{
+  "data_dir": "data/metaqa",
+  "outputs_dir": "outputs",
+  "llm": {
+    "base_url": "https://api.deepseek.com",
+    "model": "deepseek-chat",
+    "temperature": 0.0,
+    "max_tokens": 512,
+    "timeout": 60,
+    "max_retries": 3,
+    "cache_dir": "outputs/cache/llm",
+    "usage_log": "outputs/llm_usage.jsonl"
+  },
+  "baselines": {
+    "direct_llm_max_tokens": 256,
+    "kg_rag_max_paths": 400
+  },
+  "eval": {
+    "default_split": "test",
+    "default_limit": 50,
+    "default_seed": 42
+  },
+  "search": {
+    "use_astar": true,
+    "use_mcts": true,
+    "use_ga": true,
+    "use_llm_prior": true,
+    "use_llm_rerank": true,
+    "astar_k": 10,
+    "astar_heuristic_weight": 1.0,
+    "astar_max_expansions": 800,
+    "astar_branch_limit": 15,
+    "mcts_k": 10,
+    "mcts_simulations": 40,
+    "mcts_c": 1.5,
+    "ga_population": 30,
+    "ga_generations": 20,
+    "ga_tournament_size": 3,
+    "ga_crossover_rate": 0.8,
+    "ga_mutation_rate": 0.2,
+    "ga_elitism_ratio": 0.2,
+    "final_k": 8,
+    "rerank_candidates": 15,
+    "llm_rerank_weight": 0.5,
+    "prior_weight": 0.7,
+    "step_weight": 0.55,
+    "abstain_threshold": 0.0,
+    "seed": 42,
+    "calibration_size": 50
+  },
+  "calibration": {
+    "size": 50,
+    "hops": [1, 2, 3],
+    "split": "dev",
+    "output": "outputs/calibration.json"
+  }
+}
